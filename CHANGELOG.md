@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- none
+
+## [1.4.9] - 2026-12-28
+
 ### Changed
 
 - Tag colors are darker, so white text is readable on them. They now match Tags for Markdown in VS Code
