@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- none
+### Changed
+
+- Tag colors are darker, so white text is readable on them. They now match Tags for Markdown in VS Code
+- README: change tag colors with a CSS snippet, which plugin updates don't overwrite
+
+### Fixed
+
+- The color you choose always wins: `((tag|error|green))` is green, where it used to stay red
+- Arrow tags use custom text colors, and a custom background color reaches the arrow's point
+- Yellow tags have dark text instead of white, which was hard to read
 
 ## [1.4.8] - 2026-12-24
 

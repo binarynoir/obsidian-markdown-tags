@@ -1,4 +1,14 @@
+/*
+ * Tag colors are two custom properties, so custom colors (set inline by the plugin)
+ * also reach the point of an arrow tag:
+ *   --bn-bg  background color (also used for the arrow point)
+ *   --bn-fg  text color
+ * Default text on every default background meets WCAG AA contrast (4.5:1).
+ */
 .bn-tags {
+	--bn-bg: #6e6e6e;
+	--bn-fg: #ffffff;
+
 	display: inline-block;
 	vertical-align: middle !important;
 	font-size: 14px;
@@ -7,7 +17,8 @@
 	line-height: 20px;
 	border-radius: 15px;
 	padding: 0 10px;
-	color: white;
+	background-color: var(--bn-bg);
+	color: var(--bn-fg);
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 
 	&.bn-arrow-tags {
@@ -26,12 +37,13 @@
 		border-bottom-right-radius: 3px;
 		border-top-right-radius: 3px;
 		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-		color: white !important;
+		background-color: var(--bn-bg);
+		color: var(--bn-fg) !important;
 		font-size: 14px;
 		font-weight: 500;
 		text-decoration: none;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-		-webkit-text-fill-color: #ffffff !important;
+		-webkit-text-fill-color: var(--bn-fg) !important;
 
 		&:before {
 			content: "";
@@ -41,6 +53,7 @@
 			width: 0;
 			height: 0;
 			border-color: transparent;
+			border-right-color: var(--bn-bg);
 			border-radius: 15%;
 			border-style: solid;
 			border-width: 10px 12px 10px 0;
@@ -60,34 +73,26 @@
 		}
 	}
 
+	&.bn-upper {
+		text-transform: uppercase;
+	}
+
 	&.todo,
 	&.planned,
 	&.grey {
-		background-color: #6e6e6e;
-
-		&:before {
-			border-right-color: #6e6e6e;
-		}
+		--bn-bg: #6e6e6e;
 	}
 
 	&.doing,
 	&.in-progress,
 	&.orange {
-		background-color: #ff7f00;
-
-		&:before {
-			border-right-color: #ff7f00;
-		}
+		--bn-bg: #b84f00;
 	}
 
 	&.done,
 	&.tip,
 	&.green {
-		background-color: #42b983;
-
-		&:before {
-			border-right-color: #42b983;
-		}
+		--bn-bg: #2a7d57;
 	}
 
 	&.on-hold,
@@ -96,48 +101,28 @@
 	&.proposed,
 	&.draft,
 	&.blue {
-		background-color: #7aa0dd;
-
-		&:before {
-			border-right-color: #7aa0dd;
-		}
+		--bn-bg: #3d6fb8;
 	}
 
 	&.mvp,
 	&.purple {
-		background-color: #7a5add;
-
-		&:before {
-			border-right-color: #7a5add;
-		}
+		--bn-bg: #6a4acb;
 	}
 
+	/* Yellow is too light for white text */
 	&.warn,
 	&.warning,
 	&.yellow {
-		background-color: #e7c000;
-
-		&:before {
-			border-right-color: #e7c000;
-		}
-	}
-
-	&.tbd,
-	&.mvp,
-	&.wip,
-	&.draft {
-		text-transform: uppercase;
+		--bn-bg: #e7c000;
+		--bn-fg: #1f1f1f;
+		text-shadow: none;
 	}
 
 	&.blocked,
 	&.canceled,
 	&.error,
 	&.red {
-		background-color: #da5961;
-
-		&:before {
-			border-right-color: #da5961;
-		}
+		--bn-bg: #c0353d;
 	}
 
 	& + & {

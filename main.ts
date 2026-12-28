@@ -24,6 +24,9 @@ const labelMap = [
 ];
 const colorMap = ["grey", "green", "yellow", "orange", "blue", "purple", "red"];
 
+// Labels rendered in upper case
+const upperCaseLabels = ["tbd", "mvp", "wip", "draft"];
+
 // Regular expression to match custom tag syntax like ((tag|label|bgcolor|fgcolor)) or ((tag/label/bgcolor/fgcolor))
 // Supports both | and / as separators
 const tagSyntaxRegex =
@@ -35,8 +38,6 @@ const isTableRow = (text: string): boolean => text.replace(new RegExp(tagSyntaxR
 
 const isValidHexColor = (color: string): boolean => /^#([0-9A-Fa-f]{3}){1,2}$/.test(color);
 
-const isValidColor = (color: string): boolean => isValidHexColor(color) || colorMap.includes(color.toLowerCase());
-
 // Escapes text the way innerHTML serializes it (& < > only), so the escaped tag can be found in innerHTML
 // and the label can be placed in element text. Quotes are left alone because they never appear in an attribute.
 const escapeHtml = (str: string): string =>
@@ -44,19 +45,26 @@ const escapeHtml = (str: string): string =>
 
 // Single source of truth for a tag's classes and inline style, shared by edit mode, tables and reader view
 const getTagRender = (label: string, bgcolor: string, fgcolor: string, arrow: boolean) => {
-	const validBgColor = bgcolor && isValidColor(bgcolor) ? bgcolor : "";
-	const validFgColor = fgcolor && isValidColor(fgcolor) ? fgcolor : "";
+	const lowerLabel = label.toLowerCase();
+	const lowerBg = bgcolor.toLowerCase();
+	const bgHex = isValidHexColor(bgcolor) ? bgcolor : "";
+	const fgHex = isValidHexColor(fgcolor) ? fgcolor : "";
+	const labelClass = labelMap.includes(lowerLabel) ? lowerLabel : "";
 
-	const labelClass = labelMap.includes(label.toLowerCase()) ? label.toLowerCase() : "";
-	const bgColorClass =
-		validBgColor && colorMap.includes(validBgColor.toLowerCase()) ? validBgColor.toLowerCase() : "grey";
-	const bgCustomColor = validBgColor && isValidHexColor(validBgColor) ? validBgColor : null;
-	const fgCustomColor = validFgColor && isValidHexColor(validFgColor) ? validFgColor : null;
+	// Only one color class is set, so an explicit color always wins over the label's default color
+	const colorClass = colorMap.includes(lowerBg) ? lowerBg : bgHex ? "" : labelClass || "grey";
 
-	return {
-		className: `bn-tags ${labelClass} ${bgColorClass} ${arrow ? "bn-arrow-tags" : ""}`.trim(),
-		style: `${bgCustomColor ? `background-color: ${bgCustomColor};` : ""}${fgCustomColor ? ` color: ${fgCustomColor};` : ""}`,
-	};
+	const classes = [
+		"bn-tags",
+		colorClass,
+		upperCaseLabels.includes(lowerLabel) ? "bn-upper" : "",
+		arrow ? "bn-arrow-tags" : "",
+	];
+
+	// Custom colors are CSS variables, so an arrow tag's point (a pseudo-element) gets them too
+	const vars = [bgHex && `--bn-bg: ${bgHex};`, fgHex && `--bn-fg: ${fgHex};`];
+
+	return { className: classes.filter(Boolean).join(" "), style: vars.filter(Boolean).join(" ") };
 };
 
 const createTagElement = (label: string, bgcolor: string, fgcolor: string, arrow: boolean): HTMLElement => {

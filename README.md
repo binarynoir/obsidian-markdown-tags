@@ -171,11 +171,19 @@ See Examples Markdown Documents
 
 ### CSS Integration
 
-Add custom styles by modifying the `style.css` file in the plugin folder to match your preferences.
+To change how tags look, add a [CSS snippet](https://help.obsidian.md/snippets) to your vault. Changes to the plugin's own `styles.css` are lost when the plugin updates. Each color is a CSS variable, `--bn-bg` for the background and `--bn-fg` for the text:
+
+```css
+.bn-tags.green {
+	--bn-bg: #2e8555;
+}
+```
+
+A label with its own color uses its name as the class, such as `.bn-tags.done`.
 
 ### Error Handling
 
-The plugin defaults to `grey` when invalid colors are detected to ensure a consistent and polished look.
+An invalid color is ignored: the tag keeps its label's color, or `grey` if the label has none.
 
 ---
 
